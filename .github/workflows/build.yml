@@ -1,0 +1,31 @@
+name: Build YouVCam
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    env:
+      THEOS: ${{ github.workspace }}/theos
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Theos
+      run: |
+        curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos -o /tmp/install-theos
+        bash /tmp/install-theos
+        mkdir -p "$THEOS/sdks"
+        XCODE_SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+        ln -sfn "$XCODE_SDK" "$THEOS/sdks/$(basename "$XCODE_SDK")"
+
+    - name: Build DEB
+      run: |
+        export PATH="$THEOS/bin:$PATH"
+        make package FINALPACKAGE=1
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: MyVCam-deb
+        path: packages/*.deb
