@@ -1,0 +1,9 @@
+Package: com.dev.youvcam
+Name: YouVCam
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Floating Ball Virtual Camera Tweak
+Maintainer: Dev
+Author: Dev
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
